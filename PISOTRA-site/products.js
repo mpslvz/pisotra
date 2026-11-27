@@ -781,6 +781,16 @@ const products = [
     "priceCents": 26000
   },
   {
+    "id": "adidas-yeezy-custom-branco-laranja",
+    "brand": "Adidas",
+    "name": "Yeezy Boost 350 V2 Custom Off-White Branco/Laranja",
+    "photo": "fotos/adidas-yeezy-custom-branco-laranja.webp",
+    "description": "Versão customizada com cabedal branco, cadarços pretos e detalhes em laranja. Foto de referência.",
+    "sizes": "",
+    "stock": "",
+    "priceCents": 26000
+  },
+  {
     "id": "adidas-yeezy-zebra",
     "brand": "Adidas",
     "name": "Yeezy Boost 350 V2 Zebra",
