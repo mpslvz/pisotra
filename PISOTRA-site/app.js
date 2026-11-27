@@ -2,13 +2,21 @@ const brl = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'})
 const displayPrice = cents => brl.format(cents / 100);
 
 const featuredLines = [
+  {key: 'Superstar', match: product => /^superstar/i.test(product.name), lead: /branco/i,
+    note: 'O Adidas com biqueira em formato de concha, em branco ou preto.'},
+  {key: 'Samba', match: product => /^samba og|^sambae/i.test(product.name), lead: /branco/i,
+    note: 'Clássicos Adidas de perfil baixo, incluindo Samba OG Branco e Sambae Branco.'},
   {key: 'Dunk', match: product => /^dunk low/i.test(product.name), lead: /panda/i,
     note: 'O clássico de quadra da Nike em combinações como Panda e Cacao Wow.'},
   {key: 'ADI2000', match: product => /^adi2000/i.test(product.name), lead: /preto/i,
     note: 'Visual de skate dos anos 2000, com perfil robusto e opções do preto ao azul.'},
   {key: 'Air Force', match: product => /^air force/i.test(product.name), lead: /white & white masculino/i,
     note: 'A silhueta clássica da Nike, do branco total às versões com detalhes contrastantes.'},
-  {key: 'On', match: product => product.brand === 'On', lead: /cloudmonster/i,
+  {key: 'Campus', match: product => /^campus 00s/i.test(product.name), lead: /grey/i,
+    note: 'Adidas Campus 00s em cinza ou preto.'},
+  {key: 'Nike Retrô', match: product => /^(zoom vomero 5|p-6000)/i.test(product.name), lead: /photon dust/i,
+    note: 'Nike Vomero 5 e P-6000 com visual de corrida retrô.'},
+  {key: 'On', match: product => product.brand === 'On', lead: /cloud 6/i,
     note: 'Tênis de corrida com entressolas marcantes, como Cloudmonster e Cloudsurfer.'},
   {key: 'Yeezy', match: product => /^yeezy/i.test(product.name), lead: /zebra/i,
     note: 'Yeezy Boost 350 V2 Zebra, com listras pretas e brancas e sola translúcida.'}
