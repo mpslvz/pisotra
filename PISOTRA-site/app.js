@@ -24,8 +24,8 @@ const featuredLines = [
     note: 'Gazelle Indoor, Handball Spezial e SL 72.'},
   {key: 'On', match: product => product.brand === 'On', lead: /cloud 6/i,
     note: 'Tênis de corrida com entressolas marcantes, como Cloudmonster e Cloudsurfer.'},
-  {key: 'Yeezy', match: product => /^yeezy/i.test(product.name), lead: /zebra/i,
-    note: 'Yeezy Boost 350 V2 Zebra, com listras pretas e brancas e sola translúcida.'}
+  {key: 'Yeezy', match: product => /^yeezy/i.test(product.name), lead: /cream white/i,
+    note: 'Yeezy Boost 350 V2 em Cream White e Zebra.'}
 ];
 const featuredGroups = featuredLines.map(({match, lead}) => products.filter(match)
   .sort((a, b) => Number(lead.test(b.name)) - Number(lead.test(a.name))));

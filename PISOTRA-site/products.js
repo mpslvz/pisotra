@@ -771,6 +771,16 @@ const products = [
     "priceCents": 24000
   },
   {
+    "id": "adidas-yeezy-cream-white",
+    "brand": "Adidas",
+    "name": "Yeezy Boost 350 V2 Cream White",
+    "photo": "fotos/adidas-yeezy-cream-white.webp",
+    "description": "Modelo branco com cabedal tricotado e entressola canelada.",
+    "sizes": "",
+    "stock": "",
+    "priceCents": 26000
+  },
+  {
     "id": "adidas-yeezy-zebra",
     "brand": "Adidas",
     "name": "Yeezy Boost 350 V2 Zebra",
