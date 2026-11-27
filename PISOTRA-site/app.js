@@ -163,10 +163,11 @@ grid.addEventListener('click', event => {
     features.append(term, detail);
   }
   features.hidden = features.childElementCount === 0;
-  document.querySelector('#detail-text').textContent = activeProduct.referenceNote ?? (activeProduct.photo
-    ? [activeProduct.sizes, activeProduct.stock].filter(Boolean).join(' · ')
-      || 'Numeração e disponibilidade sob consulta.'
-    : 'Modelo e foto a confirmar.');
+  document.querySelector('#detail-text').textContent = activeProduct.photo
+    ? ['Disponível para compra.', activeProduct.sizes, activeProduct.referenceNote?.replace(
+      'Confirme a versão e a disponibilidade com a loja.', 'Confirme a versão com a loja.'
+    )].filter(Boolean).join(' ')
+    : 'Modelo e foto a confirmar.';
   document.querySelector('#ask-product').hidden = !activeProduct.photo || Boolean(activeProduct.referenceNote);
   setPhoto(details.querySelector('.product-photo'), activeProduct);
   details.showModal();
