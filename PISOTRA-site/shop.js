@@ -25,7 +25,7 @@ function renderCart() {
   const count = cart.reduce((sum, line) => sum + line.quantity, 0);
   const total = cart.reduce((sum, line) => sum + line.quantity * byId.get(line.id).priceCents, 0);
   document.querySelector('#cart-count').textContent = count;
-  document.querySelector('#cart-total').textContent = count ? `Total de teste: ${displayPrice(total)}` : 'Seu carrinho está vazio.';
+  document.querySelector('#cart-total').textContent = count ? `Total: ${displayPrice(total)}` : 'Seu carrinho está vazio.';
   checkoutButton.hidden = count === 0;
   cartItems.replaceChildren(...cart.map((line, index) => {
     const product = byId.get(line.id);
@@ -97,12 +97,23 @@ addForm.addEventListener('submit', event => {
 });
 
 document.querySelector('#cart-open').addEventListener('click', openCart);
-checkoutButton.addEventListener('click', () => {
-  if (cart.length === 0) return;
-  cart = [];
-  saveCart();
-  cartStatus.textContent = 'Compra de teste concluída. Nenhum pagamento foi realizado.';
-  cartDialog.querySelector('.close').focus();
+checkoutButton.addEventListener('click', async () => {
+  if (!cart.length || checkoutButton.disabled) return;
+  checkoutButton.disabled = true;
+  cartStatus.textContent = 'Abrindo o pagamento…';
+  try {
+    const response = await fetch('/api/checkout', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(cart)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.url) throw new Error(result.message);
+    window.location.assign(result.url);
+  } catch (error) {
+    cartStatus.textContent = error.message || 'Não foi possível abrir o pagamento. Tente novamente.';
+    checkoutButton.disabled = false;
+  }
 });
 
 renderCart();
