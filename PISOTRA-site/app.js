@@ -39,7 +39,6 @@ const filters = document.querySelector('#filters');
 const search = document.querySelector('#search');
 const saved = document.querySelector('#saved');
 const details = document.querySelector('#details');
-const socialPreview = document.querySelector('#social-preview');
 const byId = new Map(products.map(product => [product.id, product]));
 const favorites = new Set();
 let brand = 'Todos';
@@ -168,22 +167,20 @@ grid.addEventListener('click', event => {
       'Confirme a versão e a disponibilidade com a loja.', 'Confirme a versão com a loja.'
     )].filter(Boolean).join(' ')
     : 'Modelo e foto a confirmar.';
-  document.querySelector('#ask-product').hidden = !activeProduct.photo || Boolean(activeProduct.referenceNote);
+  document.querySelector('#ask-product').hidden = !activeProduct.photo;
   setPhoto(details.querySelector('.product-photo'), activeProduct);
   details.showModal();
   details.dispatchEvent(new Event('product-opened'));
 });
 
-function showChannel(channel, product) {
-  document.querySelector('#social-title').textContent = channel;
-  document.querySelector('#social-message').textContent = product
-    ? `Mensagem de exemplo: Olá! Quero saber o preço e a numeração do ${product.brand} ${product.name}.`
-    : channel === 'WhatsApp' ? 'Atendimento e consultas sobre os tênis.' : 'Novidades e lançamentos da loja.';
-  socialPreview.showModal();
+function openWhatsApp(product) {
+  const message = product
+    ? `Olá! Gostaria de saber mais sobre o ${product.brand} ${product.name}.`
+    : 'Olá! Gostaria de falar com a PISOTRA.';
+  window.location.assign(`https://wa.me/5569999266223?text=${encodeURIComponent(message)}`);
 }
-for (const button of document.querySelectorAll('[data-channel]')) {
-  button.addEventListener('click', () => showChannel(button.dataset.channel));
-}
-document.querySelector('#ask-product').addEventListener('click', () => showChannel('WhatsApp', activeProduct));
+
+document.querySelector('[data-channel="WhatsApp"]').addEventListener('click', () => openWhatsApp());
+document.querySelector('#ask-product').addEventListener('click', () => openWhatsApp(activeProduct));
 
 render();
