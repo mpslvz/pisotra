@@ -16,7 +16,13 @@ let expiresAt = 0;
 async function appmaxRequest(url, options) {
   const response = await fetch(url, {...options, redirect:'error', signal:AbortSignal.timeout(12000)});
   if (!response.ok) {
-    console.warn('Appmax request failed', new URL(url).pathname, response.status);
+    const route = new URL(url).pathname;
+    if (route === '/v1/payment-link' && response.status === 422) {
+      const payload = await response.json().catch(() => ({}));
+      console.warn('Appmax validation', JSON.stringify(payload).slice(0, 1200));
+    } else {
+      console.warn('Appmax request failed', route, response.status);
+    }
     throw new Error('Appmax indisponível');
   }
   return response.json();
