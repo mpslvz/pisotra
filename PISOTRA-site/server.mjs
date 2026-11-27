@@ -16,13 +16,7 @@ let expiresAt = 0;
 async function appmaxRequest(url, options) {
   const response = await fetch(url, {...options, redirect:'error', signal:AbortSignal.timeout(12000)});
   if (!response.ok) {
-    const route = new URL(url).pathname;
-    if (route === '/v1/payment-link' && response.status === 422) {
-      const payload = await response.json().catch(() => ({}));
-      console.warn('Appmax validation', JSON.stringify(payload).slice(0, 1200));
-    } else {
-      console.warn('Appmax request failed', route, response.status);
-    }
+    console.warn('Appmax request failed', new URL(url).pathname, response.status);
     throw new Error('Appmax indisponível');
   }
   return response.json();
@@ -83,7 +77,7 @@ async function checkout(req, res) {
       method:'POST',
       headers:{Authorization:'Bearer ' + await token(), 'Content-Type':'application/json', Accept:'application/json'},
       body:JSON.stringify({name:'PISOTRA ' + randomBytes(4).toString('hex').toUpperCase(), value:order.value, description,
-        product_type:'physical', payments:[['creditcard','pix']], max_installments:1, allow_multiple_sales:false})
+        product_type:'physical', payments:['creditcard','pix'], max_installments:1, allow_multiple_sales:false})
     });
     const url = new URL(result.data.checkout_url);
     if (url.protocol !== 'https:') throw new Error('URL de pagamento inválida');
