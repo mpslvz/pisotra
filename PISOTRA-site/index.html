@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a seleção de tênis da PISOTRA e salve seus modelos favoritos.">
+<title>PISOTRA | Sneaker Store</title>
+<link rel="stylesheet" href="style.css">
+<script src="products.js" defer></script>
+<script src="app.js" defer></script>
+<script src="benefits.js" defer></script>
+<script src="shop.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="top wrap">
+  <a class="brand" href="#" aria-label="PISOTRA, início"><i aria-hidden="true"></i>PISOTRA<span>.</span></a>
+  <nav aria-label="Menu principal"><a href="#catalogo">Catálogo</a><a href="#contato">Contato</a><button id="saved" aria-pressed="false">Favoritos <span id="count">0</span></button><button type="button" id="cart-open">Carrinho <span id="cart-count">0</span></button></nav>
+</div></header>
+<main>
+  <section class="hero">
+    <img src="fotos/on-pendente.webp" alt="On Cloud 6 branco, foto de referência" fetchpriority="high">
+    <div class="wrap hero-copy">
+      <p class="eyebrow">SNEAKER STORE</p>
+      <h1>O estilo começa<br>pelo chão<span>.</span></h1>
+      <p>Do retrô de corrida ao clássico de quadra. Encontre o seu próximo par.</p>
+      <a class="cta" href="#catalogo">Ver seleção</a>
+    </div>
+  </section>
+  <section class="store-benefits" aria-label="Destaques da PISOTRA">
+    <div class="wrap benefits-layout">
+      <div class="benefits-content">
+      <div class="benefits-slides" aria-live="polite" aria-atomic="true">
+        <div class="benefit-slide"><h2>Seu próximo tênis a partir de R$ 120</h2><p>Compare modelos, cores e preços na vitrine.</p></div>
+        <div class="benefit-slide"><h2>Frete grátis</h2><p>Seu pedido é enviado em até 3 dias úteis.</p></div>
+        <div class="benefit-slide"><h2>Do clássico de quadra ao estilo esportivo</h2><p>Dunk Low, Air Force 1, On Running, Yeezy e ADI2000. Tênis importados da China.</p></div>
+      </div>
+        <a class="benefits-link" href="#catalogo">Ver tênis e preços</a>
+      </div>
+      <div class="benefits-controls" hidden>
+        <button type="button" class="benefit-play">Pausar</button>
+        <button type="button" class="benefit-prev" aria-label="Informação anterior">‹</button>
+        <button type="button" data-benefit="0" aria-label="Tênis a partir de R$ 120">1</button>
+        <button type="button" data-benefit="1" aria-label="Frete grátis e envio rápido">2</button>
+        <button type="button" data-benefit="2" aria-label="Modelos em destaque">3</button>
+        <button type="button" class="benefit-next" aria-label="Próxima informação">›</button>
+      </div>
+    </div>
+  </section>
+  <section id="catalogo" class="catalog wrap" aria-labelledby="catalog-title">
+    <div class="catalog-head">
+      <div><p class="eyebrow">CATÁLOGO DEMONSTRATIVO</p><h2 id="catalog-title">Tênis em destaque.</h2></div>
+      <div id="filters" aria-label="Filtrar por linha">
+        <button data-brand="Todos" aria-pressed="true">Todos</button>
+        <button data-brand="Dunk" aria-pressed="false">Dunk Low</button>
+        <button data-brand="Air Force" aria-pressed="false">Air Force 1</button>
+        <button data-brand="On" aria-pressed="false">On Running</button>
+        <button data-brand="Yeezy" aria-pressed="false">Yeezy</button>
+        <button data-brand="ADI2000" aria-pressed="false">ADI2000</button>
+      </div>
+    </div>
+    <p id="brand-note" class="note" hidden></p>
+    <div class="catalog-tools">
+      <label for="search">Buscar tênis</label>
+      <input id="search" type="search" placeholder="Modelo, cor ou marca">
+      <p id="results" role="status"></p>
+    </div>
+    <div id="products" class="grid"></div>
+    <noscript>Ative o JavaScript para explorar o catálogo.</noscript>
+    <p class="reference-link">Fotos de referência dos modelos.</p>
+  </section>
+  <section id="contato" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div><h2 id="contact-title">Fale com a PISOTRA.</h2><p>Canais de demonstração para este protótipo.</p></div>
+      <div class="socials">
+        <button type="button" data-channel="WhatsApp">WhatsApp</button>
+        <button type="button" data-channel="Instagram">Instagram</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#"><i aria-hidden="true"></i>PISOTRA<span>.</span></a><p>Protótipo de catálogo</p></div></footer>
+<dialog id="details" aria-labelledby="detail-name">
+  <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+  <div class="product-photo"><img id="detail-image" alt=""><span class="photo-status" hidden></span></div>
+  <div class="detail-copy"><p class="eyebrow" id="detail-brand"></p><h2 id="detail-name"></h2><p id="detail-description" hidden></p><dl id="detail-features" hidden></dl><p id="detail-text"></p>
+    <details id="photo-controls"><summary>Inclinar foto</summary>
+      <p class="note">Efeito 3D na foto de referência. A imagem mostra um único ângulo do tênis.</p>
+      <label>Horizontal <input id="photo-horizontal" type="range" min="-32" max="32" value="0"></label>
+      <label>Vertical <input id="photo-vertical" type="range" min="-22" max="22" value="0"></label>
+    </details>
+    <form id="add-to-cart">
+      <p><strong id="detail-price"></strong> <small>Preço de demonstração</small></p>
+      <label for="shoe-size">Numeração de teste</label>
+      <select id="shoe-size" required><option value="">Selecione</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option></select>
+      <div class="shop-actions">
+        <button class="contact-button" type="submit" value="add">Adicionar ao carrinho</button>
+        <button class="contact-button" type="submit" value="buy">Comprar agora</button>
+      </div>
+      <p id="add-status" role="status"></p>
+    </form>
+    <button type="button" class="contact-button" id="ask-product">Consultar no WhatsApp</button></div>
+</dialog>
+<dialog id="social-preview" aria-labelledby="social-title">
+  <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+  <div class="detail-copy">
+    <h2 id="social-title"></h2>
+    <p id="social-message"></p>
+    <p class="note">Canal demonstrativo. A PISOTRA ainda vai configurar o contato oficial.</p>
+  </div>
+</dialog>
+<dialog id="cart-dialog" aria-labelledby="cart-title">
+  <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+  <div class="detail-copy cart-copy">
+    <h2 id="cart-title">Carrinho</h2>
+    <p class="note">Compra de demonstração. Nenhum pagamento será cobrado.</p>
+    <ul id="cart-items"></ul>
+    <p id="cart-total"></p>
+    <button type="button" class="contact-button" id="cart-checkout">Finalizar compra de teste</button>
+    <p id="cart-status" role="status"></p>
+  </div>
+</dialog>
+</body>
+</html>
