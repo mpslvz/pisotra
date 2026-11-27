@@ -164,7 +164,7 @@ grid.addEventListener('click', event => {
   }
   features.hidden = features.childElementCount === 0;
   document.querySelector('#detail-text').textContent = activeProduct.photo
-    ? ['Disponível para compra.', activeProduct.sizes, activeProduct.referenceNote?.replace(
+    ? ['99 pares disponíveis por numeração.', activeProduct.sizes, activeProduct.referenceNote?.replace(
       'Confirme a versão e a disponibilidade com a loja.', 'Confirme a versão com a loja.'
     )].filter(Boolean).join(' ')
     : 'Modelo e foto a confirmar.';
