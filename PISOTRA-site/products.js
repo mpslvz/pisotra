@@ -799,5 +799,15 @@ const products = [
     "sizes": "",
     "stock": "",
     "priceCents": 26000
+  },
+  {
+    "id": "adidas-adi2000-triple-white",
+    "brand": "Adidas",
+    "name": "ADI2000 Triple White",
+    "photo": "fotos/adidas-adi2000-triple-white.webp",
+    "description": "Versão toda branca do ADI2000, com visual inspirado no skate dos anos 2000. Foto de referência.",
+    "sizes": "",
+    "stock": "",
+    "priceCents": 14000
   }
 ];

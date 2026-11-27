@@ -8,8 +8,8 @@ const featuredLines = [
     note: 'Clássicos Adidas de perfil baixo, incluindo Samba OG Branco e Sambae Branco.'},
   {key: 'Dunk', match: product => /^dunk low/i.test(product.name), lead: /panda/i,
     note: 'O clássico de quadra da Nike em combinações como Panda e Cacao Wow.'},
-  {key: 'ADI2000', match: product => /^adi2000/i.test(product.name), lead: /preto/i,
-    note: 'Visual de skate dos anos 2000, com perfil robusto e opções do preto ao azul.'},
+  {key: 'ADI2000', match: product => /^adi2000/i.test(product.name), lead: /triple white/i,
+    note: 'Visual de skate dos anos 2000, com perfil robusto e opções em branco, preto e outras cores.'},
   {key: 'Air Force', match: product => /^air force/i.test(product.name), lead: /white & white masculino/i,
     note: 'A silhueta clássica da Nike, do branco total às versões com detalhes contrastantes.'},
   {key: 'Campus', match: product => /^campus 00s/i.test(product.name), lead: /grey/i,
@@ -29,10 +29,16 @@ const featuredLines = [
 ];
 const featuredGroups = featuredLines.map(({match, lead}) => products.filter(match)
   .sort((a, b) => Number(lead.test(b.name)) - Number(lead.test(a.name))));
-const featuredProducts = Array.from(
+const lineProducts = Array.from(
   {length: Math.max(...featuredGroups.map(group => group.length))},
   (_, index) => featuredGroups.flatMap(group => group[index] ? [group[index]] : [])
 ).flat();
+const featuredIds = ['264778141', '342276337', '263933426', 'adidas-adi2000-triple-white', 'on-pendente', 'adidas-yeezy-cream-white'];
+const lineProductsById = new Map(lineProducts.map(product => [product.id, product]));
+const featuredProducts = [
+  ...featuredIds.map(id => lineProductsById.get(id)).filter(Boolean),
+  ...lineProducts.filter(product => !featuredIds.includes(product.id))
+];
 const familyDetails = [
   [/air force/i, 'Clássico de basquete com perfil baixo e sola robusta.'],
   [/air max/i, 'Visual esportivo com amortecimento Air visível na entressola.'],
