@@ -83,7 +83,7 @@ addForm.addEventListener('submit', event => {
   if (!activeProduct?.photo || !validSizes.has(sizeSelect.value)) return;
   const line = cart.find(item => item.id === activeProduct.id && item.size === sizeSelect.value);
   if (line?.quantity === 99) {
-    addStatus.textContent = 'Limite de 99 unidades por modelo e numeração.';
+    addStatus.textContent = 'Você atingiu a quantidade máxima para este item.';
     return;
   }
   if (line) line.quantity++;
