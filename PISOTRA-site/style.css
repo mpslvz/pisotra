@@ -319,6 +319,7 @@ button:disabled { cursor: default; opacity: .45; }
   .detail-layout { grid-template-columns: 1fr; }
   .detail-gallery { position: static; padding: 10px 17px 0; }
   .detail-stage { height: clamp(105px, 23vh, 195px); width: 100%; margin: 5px 0; aspect-ratio: auto; }
+  #model-stage { height: clamp(180px, 32vh, 270px); }
   .detail-copy { padding: 16px 19px 24px; border-left: 0; border-top: 1px solid var(--line); }
   .viewer-tools { align-items: start; padding-block: 2px 9px; }
   .cart-line { grid-template-columns: 64px 1fr; gap: 10px; }

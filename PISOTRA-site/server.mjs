@@ -7,10 +7,10 @@ const root = new URL('./public/', import.meta.url);
 const catalog = readFileSync(new URL('products.js', root), 'utf8');
 const products = JSON.parse(catalog.slice(catalog.indexOf('=') + 1).trim().replace(/;$/, ''));
 const byId = new Map(products.map(product => [product.id, product]));
-const modelIds = readdirSync(new URL('fotos/', root), {withFileTypes:true})
-  .filter(file => file.isFile() && file.name.endsWith('.glb'))
-  .map(file => file.name.slice(0, -4))
-  .filter(id => byId.has(id));
+const modelFiles = new Set(readdirSync(new URL('fotos/', root), {withFileTypes:true})
+  .filter(file => file.isFile() && file.name.endsWith('.glb')).map(file => file.name));
+const modelIds = products.filter(product => modelFiles.has((product.model3d?.slug ?? product.id) + '.glb'))
+  .map(product => product.id);
 const mime = {html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'text/javascript; charset=utf-8', webp:'image/webp', glb:'model/gltf-binary'};
 const environment = process.env.APPMAX_ENV;
 const host = environment === 'production' ? 'appmax.com.br' : 'sandboxappmax.com.br';

@@ -6,6 +6,8 @@
   const stage = document.getElementById('model-stage');
   const toggle = document.getElementById('model-toggle');
   const status = document.getElementById('model-status');
+  const requestedModel = new URLSearchParams(location.search).get('ver-3d');
+  let linkedProduct = requestedModel && featuredProducts.find(product => (product.model3d?.slug ?? product.id) === requestedModel);
   let indexRequest;
   let currentView = 0;
   let loadTimer;
@@ -40,7 +42,12 @@
     toggle.hidden = true;
     const view = currentView;
     const ids = await availableModels();
-    if (view === currentView) toggle.hidden = !ids.has(activeProduct.id);
+    if (view !== currentView) return;
+    toggle.hidden = !ids.has(activeProduct.id);
+    if (linkedProduct?.id === activeProduct.id && dialog.open) {
+      linkedProduct = null;
+      if (!toggle.hidden) toggle.click();
+    }
   });
   dialog.addEventListener('close', () => {
     if (!dialog.open) showPhoto();
@@ -65,6 +72,11 @@
       const viewer = document.createElement('model-viewer');
       viewer.setAttribute('alt', 'Modelo 3D do ' + brandName(product) + ' ' + product.name);
       viewer.setAttribute('camera-controls', '');
+      viewer.setAttribute('camera-orbit', '23deg 73deg 84%');
+      viewer.setAttribute('tone-mapping', 'neutral');
+      viewer.setAttribute('exposure', '0.80');
+      viewer.setAttribute('shadow-intensity', '0.80');
+      viewer.setAttribute('shadow-softness', '0.87');
       viewer.setAttribute('touch-action', 'pan-y');
       viewer.setAttribute('interaction-prompt', 'none');
       viewer.setAttribute('loading', 'eager');
@@ -73,12 +85,13 @@
       viewer.addEventListener('load', () => {
         if (view !== currentView) return;
         clearTimeout(loadTimer);
-        status.textContent = 'Arraste para girar. Use dois dedos ou a roda do mouse para aproximar.';
+        status.textContent = [product.model3d?.caption, 'Arraste para girar. Use dois dedos ou a roda do mouse para aproximar.'].filter(Boolean).join(' ');
       });
-      viewer.setAttribute('src', '/fotos/' + encodeURIComponent(product.id) + '.glb');
+      viewer.setAttribute('src', '/fotos/' + encodeURIComponent(product.model3d?.slug ?? product.id) + '.glb');
       stage.replaceChildren(viewer);
       stage.hidden = false;
       photo.hidden = true;
     } catch { fallback(); }
   });
+  if (linkedProduct) openProduct(linkedProduct.id);
 })();
