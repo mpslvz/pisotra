@@ -16,16 +16,12 @@ const featuredLines = [
     note: 'Adidas Campus 00s em cinza ou preto.'},
   {key: 'Nike Retrô', match: product => /^(zoom vomero 5|p-6000)/i.test(product.name), lead: /photon dust/i,
     note: 'Nike Vomero 5 e P-6000 com visual de corrida retrô.'},
-  {key: 'Shox', match: product => /^shox/i.test(product.name), lead: /shox tl.*preto/i,
-    note: 'Nike Shox TL e R4, com colunas de amortecimento visíveis.'},
-  {key: 'Air Max', match: product => /^air max/i.test(product.name), lead: /plus tn triple black/i,
-    note: 'Nike Air Max Plus TN, Air Max 95 e Air Max 90.'},
   {key: 'Adidas Retrô', match: product => /^(gazelle|handball spezial|sl 72)/i.test(product.name), lead: /gazelle/i,
     note: 'Gazelle Indoor, Handball Spezial e SL 72.'},
   {key: 'On', match: product => product.brand === 'On', lead: /cloud 6/i,
     note: 'Tênis de corrida com entressolas marcantes, como Cloudmonster e Cloudsurfer.'},
   {key: 'Yeezy', match: product => /^yeezy/i.test(product.name), lead: /cream white/i,
-    note: 'Yeezy Boost 350 V2 em Cream White, Zebra e Custom Off-White Branco/Laranja.'}
+    note: 'Yeezy Boost 350 V2 em Cream White e Zebra.'}
 ];
 const featuredGroups = featuredLines.map(({match, lead}) => products.filter(match)
   .sort((a, b) => Number(lead.test(b.name)) - Number(lead.test(a.name))));
@@ -33,7 +29,21 @@ const lineProducts = Array.from(
   {length: Math.max(...featuredGroups.map(group => group.length))},
   (_, index) => featuredGroups.flatMap(group => group[index] ? [group[index]] : [])
 ).flat();
-const featuredIds = ['264778141', '342276337', '263933426', 'adidas-adi2000-triple-white', 'on-pendente', 'adidas-yeezy-cream-white'];
+const featuredIds = [
+  '368889981',
+  '264778141',
+  '342276337',
+  '363462385',
+  '263933426',
+  '264774251',
+  '272066588',
+  'adidas-adi2000-triple-white',
+  '332359432',
+  '273431676',
+  'on-pendente',
+  'adidas-yeezy-zebra',
+  'adidas-yeezy-cream-white'
+];
 const lineProductsById = new Map(lineProducts.map(product => [product.id, product]));
 const featuredProducts = [
   ...featuredIds.map(id => lineProductsById.get(id)).filter(Boolean),
@@ -41,10 +51,8 @@ const featuredProducts = [
 ];
 const familyDetails = [
   [/air force/i, 'Clássico de basquete com perfil baixo e sola robusta.'],
-  [/air max/i, 'Visual esportivo com amortecimento Air visível na entressola.'],
   [/court borough|dunk low/i, 'Perfil baixo inspirado em tênis de quadra.'],
   [/p-6000/i, 'Visual de corrida retrô com linhas sobrepostas no cabedal.'],
-  [/shox/i, 'Silhueta esportiva com colunas de amortecimento à mostra.'],
   [/total90/i, 'Perfil baixo inspirado nas chuteiras de futebol.'],
   [/adi2000|campus/i, 'Visual inspirado no skate com proporções mais largas.'],
   [/adistar|megaride/i, 'Visual de corrida retrô com entressola marcada.'],

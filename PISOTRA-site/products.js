@@ -256,15 +256,6 @@ const products = [
     "priceCents": 20000
   },
   {
-    "id": "368835825",
-    "brand": "Nike",
-    "name": "Air Max 90 lilás feminino",
-    "photo": "fotos/368835825.webp",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 19000
-  },
-  {
     "id": "362337259",
     "brand": "Adidas",
     "name": "Adistar XLG 2.0 Solar Blue Unissex",
@@ -274,28 +265,10 @@ const products = [
     "priceCents": 20000
   },
   {
-    "id": "348299108",
-    "brand": "Nike",
-    "name": "Air Max 95 SE Big Bubble \"MEXICO\" Masculino",
-    "photo": "fotos/348299108.webp",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 22000
-  },
-  {
     "id": "359307604",
     "brand": "Adidas",
     "name": "Adistar XLG 2.0 Solar Orange Unissex",
     "photo": "fotos/359307604.webp",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 20000
-  },
-  {
-    "id": "264778140",
-    "brand": "Nike",
-    "name": "Air Max Plus TN Desert Sunset",
-    "photo": "fotos/264778140.webp",
     "sizes": "",
     "stock": "",
     "priceCents": 20000
@@ -310,15 +283,6 @@ const products = [
     "priceCents": 20000
   },
   {
-    "id": "340018058",
-    "brand": "Nike",
-    "name": "Air Max Plus TN Triple Black Masculino",
-    "photo": "fotos/340018058.webp",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 20000
-  },
-  {
     "id": "372349463",
     "brand": "Adidas",
     "name": "Adizero Evo SL Black",
@@ -326,15 +290,6 @@ const products = [
     "sizes": "",
     "stock": "",
     "priceCents": 22000
-  },
-  {
-    "id": "362150766",
-    "brand": "Nike",
-    "name": "Air Max Plus TN White Masculino",
-    "photo": "fotos/362150766.webp",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 20000
   },
   {
     "id": "351761035",
@@ -544,15 +499,6 @@ const products = [
     "priceCents": 16000
   },
   {
-    "id": "366171430",
-    "brand": "Nike",
-    "name": "Shox R4 Grey Dusty Masculino",
-    "photo": "fotos/366171430.webp",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 20000
-  },
-  {
     "id": "367859895",
     "brand": "Adidas",
     "name": "Megaride Verde",
@@ -560,15 +506,6 @@ const products = [
     "sizes": "",
     "stock": "",
     "priceCents": 18000
-  },
-  {
-    "id": "279976422",
-    "brand": "Nike",
-    "name": "Shox TL Metallic Hematite Preto Masculino",
-    "photo": "fotos/279976422.webp",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 22000
   },
   {
     "id": "381216772",
@@ -580,15 +517,6 @@ const products = [
     "priceCents": 16000
   },
   {
-    "id": "375173529",
-    "brand": "Nike",
-    "name": "Shox TL Neutral Grey Navy",
-    "photo": "fotos/375173529.webp",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 22000
-  },
-  {
     "id": "381216773",
     "brand": "Adidas",
     "name": "Samba OG",
@@ -596,15 +524,6 @@ const products = [
     "sizes": "",
     "stock": "",
     "priceCents": 16000
-  },
-  {
-    "id": "375173527",
-    "brand": "Nike",
-    "name": "Shox Tl Summit White Concord",
-    "photo": "fotos/375173527.webp",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 22000
   },
   {
     "id": "365488187",
@@ -776,16 +695,6 @@ const products = [
     "name": "Yeezy Boost 350 V2 Cream White",
     "photo": "fotos/adidas-yeezy-cream-white.webp",
     "description": "Modelo branco com cabedal tricotado e entressola canelada.",
-    "sizes": "",
-    "stock": "",
-    "priceCents": 26000
-  },
-  {
-    "id": "adidas-yeezy-custom-branco-laranja",
-    "brand": "Adidas",
-    "name": "Yeezy Boost 350 V2 Custom Off-White Branco/Laranja",
-    "photo": "fotos/adidas-yeezy-custom-branco-laranja.webp",
-    "description": "Versão customizada com cabedal branco, cadarços pretos e detalhes em laranja. Foto de referência.",
     "sizes": "",
     "stock": "",
     "priceCents": 26000
