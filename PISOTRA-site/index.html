@@ -1,124 +1,179 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore a seleção de tênis da PISOTRA e salve seus modelos favoritos.">
-<title>PISOTRA | Sneaker Store</title>
-<link rel="stylesheet" href="style.css">
-<script src="products.js" defer></script>
-<script src="app.js" defer></script>
-<script src="benefits.js" defer></script>
-<script src="shop.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Explore os tênis Nike, Adidas e On da PISOTRA. Escolha seu modelo e numeração com frete grátis.">
+  <title>PISOTRA | Sneaker Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="products.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="benefits.js" defer></script>
+  <script src="shop.js" defer></script>
 </head>
-<body>
-<header class="site-header"><div class="top wrap">
-  <a class="brand" href="#" aria-label="PISOTRA, início"><i aria-hidden="true"></i>PISOTRA<span>.</span></a>
-  <nav aria-label="Menu principal"><a href="#catalogo">Catálogo</a><a href="#contato">Contato</a><button id="saved" aria-pressed="false">Favoritos <span id="count">0</span></button><button type="button" id="cart-open">Carrinho <span id="cart-count">0</span></button></nav>
-</div></header>
+<body id="inicio">
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6h17m-17 6h17m-17 6h17"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.2 4.9a5 5 0 0 0-7.1 0L12 6l-1.1-1.1a5 5 0 0 0-7.1 7.1L12 20.2l8.2-8.2a5 5 0 0 0 0-7.1Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8.5h14l1 12H4l1-12Z"/><path d="M9 9V6a3 3 0 1 1 6 0v3"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.6"/><path d="m15.5 15.5 5 5M7 10h6m-3-3v6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 5.5h12v11h-4m-5 0h-3v-11Zm12 4H18l3.5 4v3h-2"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.6A8.8 8.8 0 0 1 8.2 19.5L3 21l1.5-5A8.8 8.8 0 1 1 21 11.6Z"/><path d="M8.5 7.9c.8 3.7 3 5.9 6.9 7"/></symbol>
+</svg>
+<a class="skip-link" href="#catalogo">Pular para a vitrine</a>
+
+<section class="store-benefits" aria-label="Informações da loja" aria-roledescription="carrossel">
+  <div class="wrap benefits-layout">
+    <div class="benefits-slides" aria-live="off" aria-atomic="true">
+      <p class="benefit-slide"><strong>Frete grátis</strong><span class="separator">·</span>Envio em até 3 dias úteis</p>
+      <p class="benefit-slide" hidden>Sneakers a partir de <strong>R$ 120</strong></p>
+      <p class="benefit-slide" hidden>Tênis importados da China</p>
+    </div>
+    <div class="benefits-controls" hidden>
+      <button type="button" data-benefit="0" aria-label="Ver informação sobre o frete"></button>
+      <button type="button" data-benefit="1" aria-label="Ver informação sobre os preços"></button>
+      <button type="button" data-benefit="2" aria-label="Ver informação sobre a origem"></button>
+      <button type="button" class="benefit-play" aria-label="Pausar avisos"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<header class="site-header">
+  <div class="top wrap">
+    <button type="button" id="menu-toggle" class="header-icon" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <a class="brand" href="#inicio" aria-label="PISOTRA, início"><i aria-hidden="true"></i>PISOTRA<span>.</span></a>
+    <nav class="site-links" id="primary-nav" aria-label="Menu principal">
+      <a href="#destaques">Destaques</a><a href="#catalogo">Vitrine</a><a href="#contato">Atendimento</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="search-open" class="header-icon" aria-label="Buscar tênis" title="Buscar tênis"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button type="button" id="saved" class="header-icon" aria-pressed="false" aria-label="Favoritos" title="Favoritos"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="counter" id="count">0</span></button>
+      <button type="button" id="cart-open" aria-haspopup="dialog" aria-label="Carrinho"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="cart-label">Carrinho</span><span id="cart-count">0</span></button>
+    </div>
+  </div>
+</header>
+
 <main>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-layout wrap">
+  <section class="hero" id="destaques" aria-labelledby="hero-title">
+    <div class="wrap hero-main">
       <div class="hero-copy">
-        <p class="eyebrow">PISOTRA SNEAKER STORE</p>
-        <h1 id="hero-title">O estilo começa<br>pelo chão<span>.</span></h1>
-        <p>Do retrô de corrida ao clássico de quadra. Encontre o seu próximo par.</p>
-        <a class="cta" href="#catalogo">Explorar catálogo</a>
+        <p class="eyebrow hero-kicker">Seleção PISOTRA</p>
+        <h1 id="hero-title">O estilo começa<br>pelo <em>chão.</em></h1>
+        <p class="hero-intro">Do retrô de corrida ao clássico de quadra. Encontre o seu próximo par.</p>
+        <a class="cta cta-light" href="#catalogo">Explorar a vitrine</a>
       </div>
       <figure class="hero-product">
-        <img src="fotos/on-pendente.webp" alt="On Cloud 6 branco, foto de referência" width="800" height="640" fetchpriority="high">
-        <figcaption><span>On Running</span><strong>Cloud 6 White / White</strong></figcaption>
+        <div class="hero-image-area">
+          <span class="hero-brand" id="hero-brand">On Running</span>
+          <button type="button" class="heart" id="hero-heart" aria-pressed="false" aria-label="Favoritar On Cloud 6"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          <button type="button" id="hero-photo-open" class="hero-photo-open" aria-label="Ver detalhes do On Cloud 6">
+            <img id="hero-image" src="fotos/on-pendente.webp" alt="On Cloud 6 branco" width="800" height="640" fetchpriority="high" draggable="false">
+          </button>
+        </div>
+        <figcaption>
+          <div><strong id="hero-name">Cloud 6 White / White</strong><span id="hero-price"></span></div>
+          <button type="button" class="cta cta-dark" id="hero-detail" aria-haspopup="dialog">Ver modelo</button>
+        </figcaption>
       </figure>
     </div>
+    <div class="wrap hero-rail" role="group" aria-label="Escolha o tênis em destaque" id="hero-models"></div>
+    <span class="sr-only" id="hero-announcement" role="status"></span>
   </section>
-  <section class="store-benefits" aria-label="Destaques da PISOTRA">
-    <div class="wrap benefits-layout">
-      <div class="benefits-content">
-      <div class="benefits-slides" aria-live="polite" aria-atomic="true">
-        <div class="benefit-slide"><h2>Seu próximo tênis a partir de R$ 120</h2><p>Compare modelos, cores e preços na vitrine.</p></div>
-        <div class="benefit-slide"><h2>Frete grátis</h2><p>Seu pedido é enviado em até 3 dias úteis.</p></div>
-        <div class="benefit-slide"><h2>Do clássico de quadra ao estilo esportivo</h2><p>Dunk Low, Air Force 1, On Running, Yeezy e ADI2000. Tênis importados da China.</p></div>
-      </div>
-        <a class="benefits-link" href="#catalogo">Ver tênis e preços</a>
-      </div>
-      <div class="benefits-controls" hidden>
-        <button type="button" class="benefit-play">Pausar</button>
-        <button type="button" class="benefit-prev" aria-label="Informação anterior">‹</button>
-        <button type="button" data-benefit="0" aria-label="Tênis a partir de R$ 120">1</button>
-        <button type="button" data-benefit="1" aria-label="Frete grátis e envio rápido">2</button>
-        <button type="button" data-benefit="2" aria-label="Modelos em destaque">3</button>
-        <button type="button" class="benefit-next" aria-label="Próxima informação">›</button>
-      </div>
-    </div>
-  </section>
+
   <section id="catalogo" class="catalog wrap" aria-labelledby="catalog-title">
     <div class="catalog-head">
-      <div><p class="eyebrow">CATÁLOGO</p><h2 id="catalog-title">Tênis em destaque.</h2></div>
-      <div id="filters" aria-label="Filtrar por linha">
-        <button data-brand="Todos" aria-pressed="true">Todos</button>
-        <button data-brand="Dunk" aria-pressed="false">Dunk Low</button>
-        <button data-brand="Air Force" aria-pressed="false">Air Force 1</button>
-        <button data-brand="On" aria-pressed="false">On Running</button>
-        <button data-brand="Yeezy" aria-pressed="false">Yeezy</button>
-        <button data-brand="ADI2000" aria-pressed="false">ADI2000</button>
-        <button data-brand="Superstar" aria-pressed="false">Superstar</button>
-        <button data-brand="Samba" aria-pressed="false">Samba / Sambae</button>
-        <button data-brand="Campus" aria-pressed="false">Campus 00s</button>
-        <button data-brand="Nike Retrô" aria-pressed="false">Nike Retrô</button>
-        <button data-brand="Adidas Retrô" aria-pressed="false">Adidas Retrô</button>
-      </div>
+      <h2 id="catalog-title">Vitrine de tênis<span>.</span></h2>
+      <label class="search-box" for="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Buscar por modelo, cor ou marca</span><input id="search" type="search" placeholder="Buscar modelo, cor ou marca" autocomplete="off"></label>
+    </div>
+    <div id="filters" role="group" aria-label="Filtrar por linha">
+      <button type="button" data-brand="Todos" aria-pressed="true">Todos</button>
+      <button type="button" data-brand="Dunk" aria-pressed="false">Dunk Low</button>
+      <button type="button" data-brand="Air Force" aria-pressed="false">Air Force 1</button>
+      <button type="button" data-brand="On" aria-pressed="false">On Running</button>
+      <button type="button" data-brand="Yeezy" aria-pressed="false">Yeezy</button>
+      <button type="button" data-brand="ADI2000" aria-pressed="false">ADI2000</button>
+      <button type="button" data-brand="Superstar" aria-pressed="false">Superstar</button>
+      <button type="button" data-brand="Samba" aria-pressed="false">Samba / Sambae</button>
+      <button type="button" data-brand="Campus" aria-pressed="false">Campus 00s</button>
+      <button type="button" data-brand="Nike Retrô" aria-pressed="false">Nike Retrô</button>
+      <button type="button" data-brand="Adidas Retrô" aria-pressed="false">Adidas Retrô</button>
     </div>
     <p id="brand-note" class="note" hidden></p>
     <div class="catalog-tools">
-      <label for="search">Buscar tênis</label>
-      <input id="search" type="search" placeholder="Modelo, cor ou marca">
-      <p id="results" role="status"></p>
+      <p id="results" role="status" aria-atomic="true"></p>
+      <div class="sort-box"><label for="sort-products">Ordenar por</label><div class="select-wrap"><select id="sort-products"><option value="featured">Destaques</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome (A–Z)</option></select><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div></div>
     </div>
     <div id="products" class="grid"></div>
+    <div class="empty-state" id="catalog-empty" hidden><h3 id="empty-title"></h3><p id="empty-hint"></p><button type="button" id="reset-catalog" class="cta cta-dark">Ver todos os tênis</button></div>
+    <div class="catalog-more" id="more-wrap" hidden><button type="button" id="load-more" class="cta cta-outline">Ver mais modelos <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button><p id="page-count"></p></div>
     <noscript>Ative o JavaScript para explorar o catálogo.</noscript>
     <p class="reference-link">Fotos de referência dos modelos.</p>
   </section>
+
   <section id="contato" class="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div><h2 id="contact-title">Fale com a PISOTRA.</h2></div>
+    <div class="wrap contact-inner">
+      <div><p class="eyebrow">Atendimento</p><h2 id="contact-title">Fale com a PISOTRA<span>.</span></h2></div>
       <div class="socials">
-        <button type="button" data-channel="WhatsApp">WhatsApp</button>
-        <a class="contact-button" href="https://www.instagram.com/pisotra.br/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" class="cta cta-light" data-channel="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</button>
+        <a class="cta cta-outline" href="https://www.instagram.com/pisotra.br/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
       </div>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#"><i aria-hidden="true"></i>PISOTRA<span>.</span></a></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#inicio" aria-label="PISOTRA, início"><i aria-hidden="true"></i>PISOTRA<span>.</span></a><a href="#inicio">Voltar ao início</a></div></footer>
+
 <dialog id="details" aria-labelledby="detail-name">
-  <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
-  <div class="product-photo"><img id="detail-image" alt=""><span class="photo-status" hidden></span></div>
-  <div class="detail-copy"><p class="eyebrow" id="detail-brand"></p><h2 id="detail-name"></h2><p id="detail-description" hidden></p><dl id="detail-features" hidden></dl><p id="detail-text"></p>
-    <details id="photo-controls"><summary>Inclinar foto</summary>
-      <p class="note">Efeito 3D na foto de referência. A imagem mostra um único ângulo do tênis.</p>
-      <label>Horizontal <input id="photo-horizontal" type="range" min="-32" max="32" value="0"></label>
-      <label>Vertical <input id="photo-vertical" type="range" min="-22" max="22" value="0"></label>
-    </details>
-    <form id="add-to-cart">
-      <p><strong id="detail-price"></strong></p>
-      <label for="shoe-size">Numeração</label>
-      <select id="shoe-size" required><option value="">Selecione</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option></select>
-      <div class="shop-actions">
-        <button class="contact-button" type="submit" value="add">Adicionar ao carrinho</button>
-        <button class="contact-button" type="submit" value="buy">Comprar agora</button>
+  <form method="dialog"><button class="close" aria-label="Fechar detalhes"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  <div class="detail-layout">
+    <div class="detail-gallery">
+      <div class="product-photo detail-stage"><img id="detail-image" alt=""><span class="photo-status" hidden></span></div>
+      <div class="viewer-tools">
+        <details id="photo-controls"><summary>Inclinar foto</summary>
+          <p class="note">Ajuste a inclinação desta foto de referência.</p>
+          <label>Horizontal <input id="photo-horizontal" type="range" min="-32" max="32" value="0"></label>
+          <label>Vertical <input id="photo-vertical" type="range" min="-22" max="22" value="0"></label>
+        </details>
+        <button type="button" class="zoom-button" id="zoom-photo" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Zoom</button>
       </div>
-      <p id="add-status" role="status"></p>
-    </form>
-    <button type="button" class="contact-button" id="ask-product">Consultar no WhatsApp</button></div>
+    </div>
+    <div class="detail-copy">
+      <p class="eyebrow" id="detail-brand"></p><h2 id="detail-name"></h2><p id="detail-price"></p><p id="detail-description" hidden></p>
+      <form id="add-to-cart">
+        <fieldset><legend>Escolha a numeração <span>BR</span></legend><div id="size-options"></div></fieldset>
+        <div class="shop-actions">
+          <button class="cta cta-dark" type="submit" value="add"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Adicionar ao carrinho</button>
+          <button class="cta cta-outline" type="submit" value="buy">Comprar agora</button>
+        </div>
+        <p id="add-status" role="status"></p>
+        <button type="button" class="text-button" id="view-cart" hidden>Ver meu carrinho</button>
+      </form>
+      <p class="shipping-note"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span><strong>Frete grátis</strong> · Envio em até 3 dias úteis</span></p>
+      <details id="model-info" hidden><summary>Detalhes do modelo</summary><dl id="detail-features" hidden></dl><p id="detail-text"></p></details>
+      <button type="button" class="text-button" id="ask-product">Consultar no WhatsApp</button>
+    </div>
+  </div>
 </dialog>
+
 <dialog id="cart-dialog" aria-labelledby="cart-title">
-  <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
-  <div class="detail-copy cart-copy">
-    <h2 id="cart-title">Carrinho</h2>
-    <p class="note">Confira os itens antes de continuar para o pagamento na Appmax.</p>
-    <ul id="cart-items"></ul>
-    <p id="cart-total"></p>
-    <button type="button" class="contact-button" id="cart-checkout">Ir para pagamento</button>
-    <p id="cart-status" role="status"></p>
+  <div class="cart-shell">
+    <div class="cart-head"><h2 id="cart-title">Seu carrinho<span>.</span></h2><form method="dialog"><button class="close" aria-label="Fechar carrinho"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <div class="cart-body">
+      <div class="empty-state" id="cart-empty" hidden><svg class="icon empty-bag" aria-hidden="true"><use href="#i-bag"/></svg><h3>Seu carrinho está vazio.</h3><button type="button" class="cta cta-dark" id="cart-browse">Explorar a vitrine</button></div>
+      <ul id="cart-items" aria-label="Itens do carrinho"></ul>
+    </div>
+    <div class="cart-foot" id="cart-summary" hidden><p class="cart-freight"><span>Frete</span><strong>Grátis</strong></p><p class="total-row"><span>Total</span><strong id="cart-total"></strong></p>
+      <button type="button" class="cta cta-dark" id="cart-checkout">Ir para pagamento</button>
+      <p class="note cart-note">Finalize seu pedido na Appmax.</p><p id="cart-status" role="status"></p>
+    </div>
   </div>
 </dialog>
 </body>
