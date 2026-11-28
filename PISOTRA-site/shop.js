@@ -14,7 +14,6 @@ const zoomButton = document.querySelector('#zoom-photo');
 const cartKey = 'pisotra-demo-cart';
 const validSizes = new Set(Array.from({length: 11}, (_, index) => String(34 + index)));
 let cart = [];
-let checkoutRequest = null;
 
 for (const size of validSizes) {
   const label = document.createElement('label');
@@ -30,13 +29,14 @@ for (const size of validSizes) {
   sizeOptions.append(label);
 }
 
-try {
-  const stored = JSON.parse(localStorage.getItem(cartKey));
-  if (Array.isArray(stored)) {
-    cart = stored.filter(line => byId.has(line?.id) && validSizes.has(line.size)
-      && Number.isInteger(line.quantity) && line.quantity > 0 && line.quantity <= 99);
-  }
-} catch {}
+function restoreCart() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(cartKey));
+    cart = Array.isArray(stored) ? stored.filter(line => byId.has(line?.id) && validSizes.has(line.size)
+      && Number.isInteger(line.quantity) && line.quantity > 0 && line.quantity <= 99) : [];
+  } catch {}
+}
+restoreCart();
 
 function makeCartLine(line, index) {
   const product = byId.get(line.id);
@@ -82,7 +82,7 @@ function saveCart() {
 
 cartItems.addEventListener('click', event => {
   const button = event.target.closest('button[data-action]');
-  if (!button || button.disabled || checkoutRequest) return;
+  if (!button || button.disabled) return;
   const index = Number(button.closest('[data-line]').dataset.line);
   const action = button.dataset.action;
   if (action === 'remove') cart.splice(index, 1);
@@ -169,42 +169,22 @@ for (const dialog of [cartDialog, details]) {
   });
 }
 
-function clearCheckout() {
-  checkoutRequest?.abort();
-  checkoutRequest = null;
-  checkoutButton.disabled = false;
-  cartItems.inert = false;
-}
-cartDialog.addEventListener('close', clearCheckout);
-window.addEventListener('pageshow', event => {
-  if (event.persisted) {
-    clearCheckout();
-    cartStatus.textContent = '';
-  }
-});
-checkoutButton.addEventListener('click', async () => {
-  if (!cart.length || checkoutRequest) return;
-  const request = new AbortController();
-  checkoutRequest = request;
-  checkoutButton.disabled = true;
-  cartItems.inert = true;
-  cartStatus.textContent = 'Abrindo o pagamento…';
-  try {
-    const response = await fetch('/api/checkout', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(cart),
-      signal: request.signal
-    });
-    const result = await response.json();
-    if (request.signal.aborted) return;
-    if (!response.ok || !result.url) throw new Error(result.message);
-    window.location.assign(result.url);
-  } catch (error) {
-    if (request.signal.aborted) return;
-    cartStatus.textContent = error.message || 'Não foi possível abrir o pagamento. Tente novamente.';
-    clearCheckout();
-  }
+checkoutButton.addEventListener('click', () => {
+  if (!cart.length) return;
+  let destination = '/pagamento.html';
+  try { sessionStorage.setItem('pisotra-checkout-basket', JSON.stringify(cart)); }
+  catch { destination += '#itens=' + encodeURIComponent(JSON.stringify(cart)); }
+  window.location.assign(destination);
 });
 
+function openRequestedCart() {
+  if (location.hash !== '#carrinho') return;
+  history.replaceState(null, '', location.pathname + location.search);
+  openCart();
+}
+window.addEventListener('pageshow', event => {
+  if (event.persisted) { restoreCart(); renderCart(); }
+  openRequestedCart();
+});
+window.addEventListener('hashchange', openRequestedCart);
 renderCart();

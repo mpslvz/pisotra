@@ -1,6 +1,7 @@
 import {createServer} from 'node:http';
 import {createReadStream, readFileSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
+import {CheckoutError, createCheckoutApi} from './checkout.mjs';
 
 const root = new URL('./public/', import.meta.url);
 const catalog = readFileSync(new URL('products.js', root), 'utf8');
@@ -17,7 +18,9 @@ async function appmaxRequest(url, options) {
   const response = await fetch(url, {...options, redirect:'error', signal:AbortSignal.timeout(12000)});
   if (!response.ok) {
     console.warn('Appmax request failed', new URL(url).pathname, response.status);
-    throw new Error('Appmax indisponível');
+    const error = new Error('Appmax indisponível');
+    error.providerStatus = response.status;
+    throw error;
   }
   return response.json();
 }
@@ -37,6 +40,41 @@ async function token() {
 function json(res, status, value) {
   res.writeHead(status, {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});
   res.end(JSON.stringify(value));
+}
+
+const nativeCheckout = createCheckoutApi({
+  catalog:byId, environment, externalId:process.env.APPMAX_EXTERNAL_ID,
+  secret:process.env.APPMAX_CLIENT_ID && process.env.APPMAX_CLIENT_SECRET,
+  async request(path, data) {
+    return appmaxRequest('https://api.' + host + path, {
+      method:data === undefined ? 'GET' : 'POST',
+      headers:{Authorization:'Bearer ' + await token(), 'Content-Type':'application/json', Accept:'application/json'},
+      ...(data === undefined ? {} : {body:JSON.stringify(data)})
+    });
+  }
+});
+
+async function processNativeCheckout(action, req, res) {
+  if (req.headers.origin !== publicOrigin) return json(res, 403, {message:'Origem inválida.'});
+  if ((req.headers['content-type'] ?? '').split(';')[0].trim() !== 'application/json') {
+    return json(res, 415, {message:'Formato inválido.'});
+  }
+  let length = 0;
+  const chunks = [];
+  for await (const chunk of req) {
+    length += chunk.length;
+    if (length > 100_000) return json(res, 413, {message:'Carrinho acima do limite.'});
+    chunks.push(chunk);
+  }
+  let body;
+  try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
+  catch { return json(res, 400, {message:'Pedido inválido.'}); }
+  try { return json(res, 200, await nativeCheckout(action, body)); }
+  catch (error) {
+    if (error instanceof CheckoutError) return json(res, error.status, {message:error.message});
+    if (error.providerStatus === 422) return json(res, 422, {message:'A Appmax pediu a revisão dos dados do pedido.'});
+    return json(res, 502, {message:'Não foi possível consultar a Appmax. Tente novamente em instantes.'});
+  }
 }
 
 function orderFrom(lines) {
@@ -91,6 +129,8 @@ createServer(async (req, res) => {
   try {
     const route = req.url.split('?')[0];
     if (req.method === 'POST' && route === '/api/checkout') return await checkout(req, res);
+    const nativeRoute = /^\/api\/pagamento\/(resumo|pedido|pagar|situacao)$/.exec(route);
+    if (req.method === 'POST' && nativeRoute) return await processNativeCheckout(nativeRoute[1], req, res);
     if (!['GET','HEAD'].includes(req.method)) return json(res, 405, {message:'Método inválido.'});
     const file = route === '/' ? 'index.html' : route.slice(1);
     if (!/^(?:[a-z][a-z0-9-]*\.(?:html|css|js|webp)|fotos\/[a-z0-9-]+\.webp)$/.test(file)) {
@@ -99,6 +139,11 @@ createServer(async (req, res) => {
     const stream = createReadStream(new URL(file, root));
     stream.on('error', () => { if (!res.headersSent) json(res, 404, {message:'Arquivo não encontrado.'}); else res.destroy(); });
     stream.on('open', () => {
+      if (file === 'pagamento.html') {
+        res.setHeader('Cache-Control','no-store');
+        res.setHeader('Referrer-Policy','no-referrer');
+        res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' https://scripts." + host + "; connect-src 'self' https:; img-src 'self' data:; style-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
+      }
       res.writeHead(200, {'Content-Type':mime[file.split('.').pop()],'X-Content-Type-Options':'nosniff'});
       if (req.method === 'HEAD') {stream.destroy(); res.end();} else stream.pipe(res);
     });
