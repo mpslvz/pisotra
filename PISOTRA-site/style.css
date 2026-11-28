@@ -85,6 +85,19 @@ img { display: block; }
 #hero-name { font-size: clamp(1.12rem, 1.65vw, 1.45rem); letter-spacing: -.045em; line-height: 1.2; }
 #hero-price { color: #575652; font-size: .94rem; font-variant-numeric: tabular-nums; }
 .hero-product .cta { flex: none; min-height: 40px; padding: 8px 17px; font-size: .88rem; }
+.hero-studio {
+  background: radial-gradient(ellipse at 75% 43%, #393939, #262626 30%, #171717 58%, #101010 92%);
+}
+.hero-studio .hero-product { background: transparent; color: #fafafa; border-radius: 0; }
+.hero-studio .hero-photo-open {
+  background: radial-gradient(ellipse 46% 14% at 52% 84%, rgb(255 255 255 / .11), transparent);
+}
+.hero-studio .hero-photo-open img { width: 100%; object-fit: contain; background: transparent; }
+.hero-studio .hero-brand { color: #dadada; left: 0; }
+.hero-studio #hero-heart { color: #fafafa; border-color: #686868; background: #202020; right: 0; }
+.hero-studio .hero-product figcaption { padding-inline: 0; border-color: #484848; }
+.hero-studio #hero-price { color: #d0d0d0; }
+.hero-studio #hero-detail { color: var(--ink); background: #fafafa; }
 .heart, .close { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid #dfdfdc; border-radius: 50%; background: #fff; color: #161616; }
 .heart { position: absolute; top: 10px; right: 10px; z-index: 2; }
 .heart .icon { width: 19px; height: 19px; }
@@ -228,6 +241,7 @@ button:disabled { cursor: default; opacity: .45; }
 @media (hover: hover) {
   .cta-dark:hover { background: #363636; }
   .cta-light:hover { background: #e9e8e4; }
+  .hero-studio #hero-detail:hover { background: #e9e8e4; }
   .cta-outline:hover, .heart:hover, .close:hover { background: #f1f1ed; }
   .socials .cta-outline:hover, .header-icon:hover { background: #323232; }
   .site-links a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -279,6 +293,7 @@ button:disabled { cursor: default; opacity: .45; }
   .hero-intro { font-size: .93rem; line-height: 1.42; }
   .hero-copy .cta { margin-top: 13px; min-height: 41px; padding-inline: 16px; font-size: .88rem; }
   .hero-brand { top: 13px; left: 16px; }
+  .hero-studio .hero-brand { top: 2px; }
   .hero-photo-open { --photo-height: clamp(165px, 43vw, 235px); }
   .hero-product figcaption { padding: 10px 15px 12px; }
   .hero-product .cta { min-height: 37px; padding: 7px 12px; }

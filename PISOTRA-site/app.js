@@ -312,15 +312,17 @@ grid.addEventListener('click', event => {
   else if (button?.hasAttribute('data-details')) openProduct(button.dataset.details);
 });
 
+const hero = document.querySelector('#destaques');
+const heroImage = document.querySelector('#hero-image');
+const studioPhoto = {src: heroImage.getAttribute('src'), srcset: heroImage.srcset, alt: heroImage.alt};
 const showcase = [
-  ['on-pendente', 'Cloud 6'],
+  ['on-pendente', 'Cloud 6', studioPhoto],
   ['342276337', 'Dunk Panda'],
   ['264778141', 'Air Force 1'],
   ['263933426', 'Superstar'],
   ['adidas-adi2000-triple-white', 'ADI2000'],
   ['adidas-yeezy-cream-white', 'Yeezy 350']
-].map(([id, label]) => ({product: byId.get(id), label})).filter(item => item.product?.photo);
-const heroImage = document.querySelector('#hero-image');
+].map(([id, label, cover]) => ({product: byId.get(id), label, cover})).filter(item => item.product?.photo);
 const heroPhotoButton = document.querySelector('#hero-photo-open');
 const heroHeart = document.querySelector('#hero-heart');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -328,9 +330,11 @@ let currentModel = 0;
 
 function selectModel(index, announce = true) {
   currentModel = (index + showcase.length) % showcase.length;
-  const {product} = showcase[currentModel];
-  heroImage.src = product.photo;
-  heroImage.alt = product.photoAlt || brandName(product) + ' ' + product.name;
+  const {product, cover} = showcase[currentModel];
+  hero.classList.toggle('hero-studio', Boolean(cover));
+  heroImage.src = cover?.src ?? product.photo;
+  heroImage.srcset = cover?.srcset ?? '';
+  heroImage.alt = cover?.alt ?? (product.photoAlt || brandName(product) + ' ' + product.name);
   document.querySelector('#hero-brand').textContent = brandName(product);
   document.querySelector('#hero-name').textContent = product.name;
   document.querySelector('#hero-price').textContent = displayPrice(product.priceCents);
