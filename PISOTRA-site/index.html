@@ -17,13 +17,18 @@
   <nav aria-label="Menu principal"><a href="#catalogo">Catálogo</a><a href="#contato">Contato</a><button id="saved" aria-pressed="false">Favoritos <span id="count">0</span></button><button type="button" id="cart-open">Carrinho <span id="cart-count">0</span></button></nav>
 </div></header>
 <main>
-  <section class="hero">
-    <img src="fotos/on-pendente.webp" alt="On Cloud 6 branco, foto de referência" fetchpriority="high">
-    <div class="wrap hero-copy">
-      <p class="eyebrow">SNEAKER STORE</p>
-      <h1>O estilo começa<br>pelo chão<span>.</span></h1>
-      <p>Do retrô de corrida ao clássico de quadra. Encontre o seu próximo par.</p>
-      <a class="cta" href="#catalogo">Ver seleção</a>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-layout wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">PISOTRA SNEAKER STORE</p>
+        <h1 id="hero-title">O estilo começa<br>pelo chão<span>.</span></h1>
+        <p>Do retrô de corrida ao clássico de quadra. Encontre o seu próximo par.</p>
+        <a class="cta" href="#catalogo">Explorar catálogo</a>
+      </div>
+      <figure class="hero-product">
+        <img src="fotos/on-pendente.webp" alt="On Cloud 6 branco, foto de referência" width="800" height="640" fetchpriority="high">
+        <figcaption><span>On Running</span><strong>Cloud 6 White / White</strong></figcaption>
+      </figure>
     </div>
   </section>
   <section class="store-benefits" aria-label="Destaques da PISOTRA">
