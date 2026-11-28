@@ -666,7 +666,8 @@ const products = [
     "photoAlt": "On Cloud 6 branco, foto de referência",
     "model3d": {
       "slug": "on-cloud-6-white",
-      "caption": "Representação ilustrativa baseada nas fotos do Cloud 6."
+      "caption": "Representação ilustrativa baseada nas fotos do Cloud 6.",
+      "spin": {"src":"fotos/on-cloud-6-white-360.webp", "frames":24, "columns":6}
     },
     "referenceNote": "Ficha do modelo da foto de referência. Confirme a versão e a disponibilidade com a loja.",
     "sizes": "",
