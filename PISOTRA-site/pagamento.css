@@ -50,7 +50,10 @@
 #pix-code { resize: vertical; font-size: .83rem; overflow-wrap: anywhere; }
 #copy-pix, .receipt-actions { margin-top: 12px; }
 .receipt-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-#order-help { display: inline-block; margin-top: 13px; }
+.delivery-help { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+.delivery-help h3 { font-size: 1.05rem; }
+.delivery-help p { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.delivery-help a { display: inline-block; }
 @media (max-width:760px) {
   .pay-layout { grid-template-columns: minmax(0,1fr); }
   .order-summary, .payment-panel { position: static; grid-column: 1; grid-row: auto; }

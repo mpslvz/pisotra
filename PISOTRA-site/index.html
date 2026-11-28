@@ -11,6 +11,7 @@
   <script src="app.js" defer></script>
   <script src="benefits.js" defer></script>
   <script src="shop.js" defer></script>
+  <script src="visor.js" defer></script>
 </head>
 <body id="inicio">
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,7 +35,7 @@
 <section class="store-benefits" aria-label="Informações da loja" aria-roledescription="carrossel">
   <div class="wrap benefits-layout">
     <div class="benefits-slides" aria-live="off" aria-atomic="true">
-      <p class="benefit-slide"><strong>Frete grátis</strong><span class="separator">·</span>Envio em até 7 dias úteis</p>
+      <p class="benefit-slide"><strong>Frete grátis</strong><span class="separator">·</span>Postagem em até 7 dias úteis</p>
       <p class="benefit-slide" hidden>Sneakers a partir de <strong>R$ 120</strong></p>
       <p class="benefit-slide" hidden>Tênis importados da China</p>
     </div>
@@ -52,7 +53,7 @@
     <button type="button" id="menu-toggle" class="header-icon" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <a class="brand" href="#inicio" aria-label="PISOTRA, início"><i aria-hidden="true"></i>PISOTRA<span>.</span></a>
     <nav class="site-links" id="primary-nav" aria-label="Menu principal">
-      <a href="#destaques">Destaques</a><a href="#catalogo">Vitrine</a><a href="#contato">Atendimento</a>
+      <a href="#destaques">Destaques</a><a href="#catalogo">Vitrine</a><a href="#entrega">Entrega</a><a href="#contato">Atendimento</a>
     </nav>
     <div class="header-actions">
       <button type="button" id="search-open" class="header-icon" aria-label="Buscar tênis" title="Buscar tênis"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
@@ -131,6 +132,12 @@
         <a class="cta cta-outline" href="https://www.instagram.com/pisotra.br/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
       </div>
     </div>
+    <section class="delivery-faq wrap" id="entrega" aria-labelledby="delivery-title">
+      <h3 id="delivery-title">Como consultar minha entrega?</h3>
+      <p>O frete é grátis e postamos seu tênis em até 7 dias úteis. Depois da postagem, o prazo para chegar depende do seu CEP.</p>
+      <p>Já comprou? Informe o número do pedido pelo WhatsApp para consultar a postagem ou pedir o código de rastreio.</p>
+      <a class="text-button" href="https://wa.me/5569999266223?text=Ol%C3%A1%2C%20PISOTRA!%20Gostaria%20de%20consultar%20a%20entrega%20do%20meu%20pedido." target="_blank" rel="noopener noreferrer">Consultar minha entrega pelo WhatsApp</a>
+    </section>
   </section>
 </main>
 <footer><div class="wrap footer-inner"><a class="brand" href="#inicio" aria-label="PISOTRA, início"><i aria-hidden="true"></i>PISOTRA<span>.</span></a><a href="#inicio">Voltar ao início</a></div></footer>
@@ -140,6 +147,7 @@
   <div class="detail-layout">
     <div class="detail-gallery">
       <div class="product-photo detail-stage"><img id="detail-image" alt=""><span class="photo-status" hidden></span></div>
+      <div id="model-stage" class="detail-stage" hidden></div>
       <div class="viewer-tools">
         <details id="photo-controls"><summary>Inclinar foto</summary>
           <p class="note">Ajuste a inclinação desta foto de referência.</p>
@@ -147,7 +155,9 @@
           <label>Vertical <input id="photo-vertical" type="range" min="-22" max="22" value="0"></label>
         </details>
         <button type="button" class="zoom-button" id="zoom-photo" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-zoom"/></svg>Zoom</button>
+        <button type="button" class="zoom-button" id="model-toggle" aria-controls="model-stage" aria-expanded="false" hidden>Ver em 3D</button>
       </div>
+      <p class="model-status note" id="model-status" role="status"></p>
     </div>
     <div class="detail-copy">
       <p class="eyebrow" id="detail-brand"></p><h2 id="detail-name"></h2><p id="detail-price"></p><p id="detail-description" hidden></p>
@@ -160,7 +170,7 @@
         <p id="add-status" role="status"></p>
         <button type="button" class="text-button" id="view-cart" hidden>Ver meu carrinho</button>
       </form>
-      <p class="shipping-note"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span><strong>Frete grátis</strong> · Envio em até 7 dias úteis</span></p>
+      <p class="shipping-note"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span><strong>Frete grátis</strong> · Postagem em até 7 dias úteis</span></p>
       <details id="model-info" hidden><summary>Detalhes do modelo</summary><dl id="detail-features" hidden></dl><p id="detail-text"></p></details>
       <button type="button" class="text-button" id="ask-product">Consultar no WhatsApp</button>
     </div>
@@ -176,7 +186,7 @@
     </div>
     <div class="cart-foot" id="cart-summary" hidden>
       <p class="cart-freight"><span>Frete</span><strong>Grátis</strong></p>
-      <p class="cart-freight"><span>Prazo de envio</span><strong>Até 7 dias úteis</strong></p>
+      <p class="cart-freight"><span>Prazo de postagem</span><strong>Até 7 dias úteis</strong></p>
       <p class="total-row"><span>Total</span><strong id="cart-total"></strong></p>
       <button type="button" class="cta cta-dark" id="cart-checkout">Ir para pagamento</button>
       <p class="note cart-note">Pagamento processado pela Appmax.</p><p id="cart-status" role="status"></p>

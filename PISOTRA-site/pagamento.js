@@ -264,6 +264,7 @@ function updateClock() {
 
 function showReceipt(focus = false) {
   el('entry').hidden = true;
+  el('delivery-estimate').hidden = true;
   el('receipt-panel').hidden = false;
   el('order-reference').textContent = 'Pedido ' + receipt.orderId;
   const states = {
@@ -283,7 +284,14 @@ function showReceipt(focus = false) {
   el('continue-store').hidden = !terminal.has(receipt.state);
   el('continue-store').href = receipt.state === 'declined' ? '/#carrinho' : '/#catalogo';
   el('continue-store').textContent = receipt.state === 'declined' ? 'Voltar ao carrinho' : 'Voltar à vitrine';
-  el('order-help').href = 'https://wa.me/5569999266223?text=' + encodeURIComponent('Olá! Preciso de ajuda com o pedido PISOTRA ' + receipt.orderId + '.');
+  const paid = receipt.state === 'paid';
+  el('receipt-delivery').hidden = !paid;
+  const help = el('order-help');
+  help.textContent = paid ? 'Consultar entrega pelo WhatsApp' : 'Falar com a PISOTRA';
+  const message = paid
+    ? 'Olá, PISOTRA! Gostaria de consultar a entrega do pedido ' + receipt.orderId + '. Já tem código de rastreio?'
+    : 'Olá! Preciso de ajuda com o pedido PISOTRA ' + receipt.orderId + '.';
+  help.href = 'https://wa.me/5569999266223?text=' + encodeURIComponent(message);
   clearInterval(clockTimer);
   const showPix = receipt.method === 'pix' && receipt.state === 'pending' && receipt.pix?.code;
   el('pix-instructions').hidden = !showPix;
@@ -332,6 +340,7 @@ el('resume-pay').addEventListener('click', async () => {
     resuming = true;
     document.querySelector('input[name="method"][value="' + receipt.method + '"]').checked = true;
     el('receipt-panel').hidden = true;
+    el('delivery-estimate').hidden = false;
     el('entry').hidden = false;
     statusMessage.textContent = '';
     clearTimeout(pollTimer);

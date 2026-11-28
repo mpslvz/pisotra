@@ -1,5 +1,5 @@
 import {createServer} from 'node:http';
-import {createReadStream, readFileSync} from 'node:fs';
+import {createReadStream, readdirSync, readFileSync} from 'node:fs';
 import {randomBytes} from 'node:crypto';
 import {CheckoutError, createCheckoutApi} from './checkout.mjs';
 
@@ -7,7 +7,11 @@ const root = new URL('./public/', import.meta.url);
 const catalog = readFileSync(new URL('products.js', root), 'utf8');
 const products = JSON.parse(catalog.slice(catalog.indexOf('=') + 1).trim().replace(/;$/, ''));
 const byId = new Map(products.map(product => [product.id, product]));
-const mime = {html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'text/javascript; charset=utf-8', webp:'image/webp'};
+const modelIds = readdirSync(new URL('fotos/', root), {withFileTypes:true})
+  .filter(file => file.isFile() && file.name.endsWith('.glb'))
+  .map(file => file.name.slice(0, -4))
+  .filter(id => byId.has(id));
+const mime = {html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'text/javascript; charset=utf-8', webp:'image/webp', glb:'model/gltf-binary'};
 const environment = process.env.APPMAX_ENV;
 const host = environment === 'production' ? 'appmax.com.br' : 'sandboxappmax.com.br';
 const publicOrigin = 'https://pisotra-production.up.railway.app';
@@ -132,8 +136,9 @@ createServer(async (req, res) => {
     const nativeRoute = /^\/api\/pagamento\/(resumo|pedido|pagar|situacao)$/.exec(route);
     if (req.method === 'POST' && nativeRoute) return await processNativeCheckout(nativeRoute[1], req, res);
     if (!['GET','HEAD'].includes(req.method)) return json(res, 405, {message:'Método inválido.'});
+    if (route === '/api/modelos-3d') return json(res, 200, modelIds);
     const file = route === '/' ? 'index.html' : route.slice(1);
-    if (!/^(?:[a-z][a-z0-9-]*\.(?:html|css|js|webp)|fotos\/[a-z0-9-]+\.webp)$/.test(file)) {
+    if (!/^(?:[a-z][a-z0-9-]*\.(?:html|css|js|webp)|fotos\/[a-z0-9-]+\.(?:webp|glb))$/.test(file)) {
       return json(res, 404, {message:'Página não encontrada.'});
     }
     const stream = createReadStream(new URL(file, root));

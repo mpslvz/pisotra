@@ -22,9 +22,13 @@
       <dl class="totals">
         <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
         <div><dt>Frete</dt><dd>Grátis</dd></div>
-        <div><dt>Prazo de envio</dt><dd>Até 7 dias úteis</dd></div>
+        <div><dt>Prazo de postagem</dt><dd>Até 7 dias úteis</dd></div>
         <div class="total"><dt>Total</dt><dd id="total"></dd></div>
       </dl>
+      <div class="delivery-help" id="delivery-estimate">
+        <p>Depois da postagem, o prazo para chegar depende do seu CEP.</p>
+        <a class="text-button" href="https://wa.me/5569999266223?text=Ol%C3%A1%2C%20PISOTRA!%20Qual%20%C3%A9%20a%20previs%C3%A3o%20de%20entrega%20para%20o%20meu%20CEP%3F" target="_blank" rel="noopener noreferrer">Consultar previsão pelo WhatsApp</a>
+      </div>
     </aside>
     <section id="entry" class="payment-panel" aria-label="Dados para pagamento">
       <form id="buyer" method="post" data-appmax-customer>
@@ -86,7 +90,13 @@
         <button type="button" class="cta cta-outline" id="refresh-status">Consultar situação</button>
         <a id="continue-store" class="text-button" href="/#catalogo" hidden>Voltar à vitrine</a>
       </div>
-      <a id="order-help" class="text-button" href="https://wa.me/5569999266223">Falar com a PISOTRA</a>
+      <div class="delivery-help">
+        <div id="receipt-delivery" hidden>
+          <h3>Entrega do seu pedido</h3>
+          <p>Guarde o número do pedido. Você pode consultar a postagem e pedir o código de rastreio pelo WhatsApp.</p>
+        </div>
+        <a id="order-help" class="text-button" href="https://wa.me/5569999266223" target="_blank" rel="noopener noreferrer">Falar com a PISOTRA</a>
+      </div>
     </section>
   </div>
 </main>
